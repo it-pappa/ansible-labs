@@ -1,0 +1,8 @@
+---
+- name: Ansible Fact filter
+  ansible.builtin.setup:
+    filter: 
+      - "{{ item }}"
+  loop:
+    - "{{ facts_items }}"
+

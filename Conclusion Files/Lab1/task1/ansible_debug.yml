@@ -1,0 +1,10 @@
+- name: Ansible Debug and Facts
+  hosts: localhost
+  connection: local
+  gather_facts: true
+
+
+  tasks:
+    - name: Ansible Debug Message
+      ansible.builtin.debug:
+        var: ansible_facts

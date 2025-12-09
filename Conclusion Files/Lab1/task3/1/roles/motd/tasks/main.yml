@@ -1,0 +1,9 @@
+---
+- name: Create a new motd message file with a j2 template
+  become: true
+  ansible.builtin.template:
+    src: ./templates/motd.j2
+    dest: /etc/motd
+    owner: root
+    group: root
+    mode: 0444

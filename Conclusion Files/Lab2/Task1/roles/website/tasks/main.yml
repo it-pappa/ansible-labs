@@ -1,0 +1,7 @@
+---
+- name: Create web_report from template
+  ansible.builtin.template:
+    src: templates/web_report.html.j2
+    dest: "{{ website_destination }}"
+  run_once: true
+

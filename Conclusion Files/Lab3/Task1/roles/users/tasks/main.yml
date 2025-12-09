@@ -1,0 +1,6 @@
+---
+- name: Create user from secrets
+  ansible.builtin.user:
+    name: "{{ username }}"
+    password: "{{ password }}"
+  

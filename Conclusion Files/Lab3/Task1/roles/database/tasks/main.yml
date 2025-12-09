@@ -1,0 +1,36 @@
+---
+- name: Install mysql-server
+  ansible.builtin.package:
+    name: mysql-server
+    state: present
+    update_cache: true
+
+- name: Install mysql-client and python dependencies
+  ansible.builtin.shell: | 
+    curl -sSLO https://dev.mysql.com/get/mysql80-community-release-el9-4.noarch.rpm
+    rpm -ivh mysql80-community-release-el9-4.noarch.rpm
+    yum install -y mysql-devel
+    yum install -y xmlsec1  xmlsec1-openssl
+    export PATH=/usr/local/bin:$PATH
+    pip3 install PyMySQL
+
+- name: start_mysql
+  ansible.builtin.systemd_service:
+    name: mysqld.service
+    state: started
+    enabled: true
+
+- name: Create the mysql user
+  community.mysql.mysql_user:
+    login_user: root
+    login_password:
+    name: "{{ db_username }}"
+    password: "{{ db_password }}"
+    priv: "{{ db_priviliges }}"
+    state: present
+
+- name: Create a database
+  community.mysql.mysql_db:
+    name: "{{ db_name }}"
+    state: present
+  notify: Query

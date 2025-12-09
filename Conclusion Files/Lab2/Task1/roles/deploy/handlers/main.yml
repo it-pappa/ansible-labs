@@ -1,0 +1,8 @@
+---
+- name: Smoketest
+  ansible.builtin.uri:
+    url: http://localhost
+    return_content: true
+  register: this
+  failed_when: "'This is awsome!' not in this.content"
+  

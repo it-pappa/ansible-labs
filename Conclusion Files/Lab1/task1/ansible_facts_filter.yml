@@ -1,0 +1,15 @@
+- name: Ansible Debug and Facts
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+
+  tasks:
+    - name: Ansible Fact filter with only ipv4 address
+      ansible.builtin.setup:
+        filter:
+          - 'ansible_default_ipv4'
+
+    - name: Print only the IP address from our fact with another filter
+      ansible.builtin.debug:
+        msg: "{{ ansible_facts.default_ipv4.address }}"

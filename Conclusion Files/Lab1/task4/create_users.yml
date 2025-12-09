@@ -1,0 +1,17 @@
+- name: Create users and groups
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+
+  pre_tasks:
+    - name: Use the lookup plugin to load our groups.yml file for our role
+      ansible.builtin.set_fact:
+        user_groups: "{{ lookup('file', 'groups.yml') | from_yaml }}"
+
+  roles:
+    - role: create_users
+      vars:
+        users_loop: "{{ query('lines','cat users.txt') }}"
+        password: '$2y$12$uMhrWyiihcB7TiYK7mi9A.52T08otgLhmd5vpQDcpHLd/d86eQ5zC'
+        create_users_loop: "{{ user_groups | subelements('members', 'skip_missing=true') }}"

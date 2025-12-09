@@ -1,0 +1,12 @@
+---
+- name: Configure Firewall for web container
+  ansible.posix.firewalld:
+    port: "{{ firewall_port_web }}"
+    permanent: "{{ permanent_state_web }}"
+    state: "{{ firewall_state_web }}"
+
+- name: Configure firewall for mysql container
+  ansible.posix.firewalld:
+    port: "{{ firewall_port_mysql }}"
+    permanent: "{{ permanent_state_mysql }}"
+    state: "{{ firewall_state_mysql }}"

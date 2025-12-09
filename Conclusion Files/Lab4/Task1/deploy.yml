@@ -1,0 +1,47 @@
+---
+- name: Containerize
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+
+  pre_tasks:
+    - name: Setting ansible facts
+      ansible.builtin.set_fact:
+        web_container_port_out: 8081
+        web_container_default_port: 8080
+        mysql_container_ports: 3306
+        default_port_protocol: tcp
+
+  roles:
+    - role: firewall
+      become: true
+      vars:
+      # Web Config
+        - firewall_port_web: "{{ web_container_port_out }}/{{ default_port_protocol }}"
+        - permanent_state_web: true
+        - firewall_state_web: enabled
+      # Mysql Config
+        - firewall_port_mysql: "{{ mysql_container_ports }}/{{ default_port_protocol }}"
+        - permanent_state_mysql: true
+        - firewall_state_mysql: enabled
+    
+    - role: mysql_container
+      vars:
+        - mysql_container_name: RH-mysql
+        # Uncomment what suits you
+        #- mysql_container_registry: registry.redhat.io/rhel8/mysql-80  #If you have an Red Hat account
+        #- mysql_container_registry: quay.io/fedora/mysql-80            #If you dont have a Red Hat account
+        - mysql_container_state: started
+        - mysql_container_ports: "{{ mysql_container_ports }}:{{ mysql_container_ports }}"
+
+    - role: web_container
+      vars:
+      # Container img build
+        - web_container_name: rhelansweb
+        - web_path_to_buildfile: ./files/web_container
+        - web_container_img_state: present
+      # Container deployment
+        - web_container_state: started
+        - web_container_ports: "{{ web_container_port_out }}:{{ web_container_default_port }}"
+  

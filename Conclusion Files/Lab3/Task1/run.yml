@@ -1,0 +1,29 @@
+- name: Deploy a database server with user and data
+  hosts: localhost
+  connection: local
+  gather_facts: true
+
+
+  pre_tasks:
+    - name: Setting Ansible Facts
+      ansible.builtin.set_fact:
+        ansible_app_ip: 192.168.100.90
+        mysql_default_port: 3306/tcp
+
+    - name: Import Vault Varaibles from secrets
+      ansible.builtin.include_vars:
+        file: secrets.yml
+
+
+  roles:
+    - role: users
+    - role: firewall
+      vars:
+        - firewall_port: "{{ mysql_default_port }}"
+        - firewall_state: enabled
+        - permanent_state: true
+
+    - role: database
+      vars:
+        - db_priviliges: '*.*:ALL'
+        - db_name: ansible_app

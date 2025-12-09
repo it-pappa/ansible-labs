@@ -1,0 +1,13 @@
+---
+- name: Copy the website to the web service
+  ansible.builtin.include_role:
+    name: website
+  vars:
+    website_destination: "{{ apache_dest }}"
+
+- name: Restart apache service
+  ansible.builtin.service:
+    name: httpd
+    state: restarted
+  notify: Smoketest
+  

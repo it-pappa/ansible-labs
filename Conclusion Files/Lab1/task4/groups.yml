@@ -1,0 +1,10 @@
+- name: trainees
+  members:
+    - Ansible-User1
+    - Ansible-User2
+    - Ansible-User3
+    - Ansible-User4
+    - Ansible-User5
+- name: ansible_admins
+  members:
+    - Ansible-useradmin1

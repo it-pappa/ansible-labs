@@ -1,0 +1,7 @@
+---
+- name: Configure firewall for mysql
+  ansible.posix.firewalld:
+    port: "{{ firewall_port }}"
+    permanent: "{{ permanent_state }}"
+    state: "{{ firewall_state }}"
+ 

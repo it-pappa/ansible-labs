@@ -1,0 +1,9 @@
+- name: Task2, just with roles
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+
+  roles:
+    - filter_facts
+    - motd

@@ -1,0 +1,15 @@
+
+{%for item in groups['localhost'] -%}
+{{ item }}:  {{ hostvars[item].ansible_hostname }}
+{{ item }}:  {{ hostvars[item].ansible_fqdn }}
+{{ item }}:  {{ hostvars[item].ansible_os_family }}
+{{ item }}:  {{ hostvars[item].ansible_distribution }}
+{{ item }}:  {{ hostvars[item].ansible_bios_date }}
+{{ item }}:  {{ hostvars[item].ansible_distribution_major_version }}
+{{ item }}:  {{ hostvars[item].ansible_distribution_version }}
+{{ item }}:  {{ hostvars[item].ansible_kernel }}
+{{ item }}:  {{ hostvars[item].ansible_interfaces }}
+{{ item }}:  {{ hostvars[item].ansible_all_ipv4_addresses }}
+{{ item }}:  {{ hostvars[item].ansible_all_ipv6_addresses }}
+{{ item }}:  {{ hostvars[item].ansible_dns }}
+{% endfor %}

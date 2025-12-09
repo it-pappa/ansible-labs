@@ -1,0 +1,20 @@
+- name: Ansible motd and templates
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  tasks:
+    - name: Ansible Fact filter
+      ansible.builtin.setup:
+        filter: 
+          - 'ansible_hostname'
+          - 'ansible_date_time'
+
+    - name: Create a new motd message file
+      become: true
+      ansible.builtin.template:
+        src: ./motd1.j2
+        dest: /etc/motd
+        owner: root
+        group: root
+        mode: 0444

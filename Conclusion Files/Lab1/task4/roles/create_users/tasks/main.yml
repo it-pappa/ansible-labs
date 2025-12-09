@@ -1,0 +1,21 @@
+---
+- name: Create user groups
+  ansible.builtin.group:
+    name: "{{ item.name }}"
+    state: present
+  loop: "{{ user_groups }}"
+
+- name: Create users with defaults main.yml default data
+  ansible.builtin.user:
+    name: "{{ item }}"
+    password: "{{ password }}"
+    shell: "{{ default_shell }}"
+    state: "{{ default_state }}"
+  loop: "{{ users_loop }}"
+
+- name: Add users to the correct groups
+  ansible.builtin.user:
+    name: '{{ item.1 }}'
+    groups: "{{ item.0.name }}"
+    append: true
+  loop: "{{ create_users_loop }}"

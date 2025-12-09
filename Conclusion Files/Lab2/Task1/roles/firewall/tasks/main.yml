@@ -1,0 +1,7 @@
+---
+- name: Open firewall for webservice
+  become: true
+  ansible.posix.firewalld:
+    service: http
+    permanent: true
+    state: enabled
